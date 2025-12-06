@@ -1,0 +1,19 @@
+<!-- templates/homesite.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ветеринарная клиника</title>
+</head>
+<body>
+    <h1>Ветеринарная клиника "Сургут"</h1>
+    
+    <h2>Статистика:</h2>
+    <ul>
+        <li>Всего питомцев: {{ total_pets }}</li>
+        <li>Всего владельцев: {{ total_owners }}</li>
+        <li>Приёмов сегодня: {{ today_appointments }}</li>
+    </ul>
+    
+    <p><a href="/admin/">Админ-панель</a></p>
+</body>
+</html>

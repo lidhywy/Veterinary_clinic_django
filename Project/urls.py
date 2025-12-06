@@ -16,9 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from PR_app.views import Pr_app
+from PR_app.views import homepage as homesite
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', Pr_app)
+    path('', homesite, name='home')
 ]
