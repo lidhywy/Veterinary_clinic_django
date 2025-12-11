@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Услуги</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .nav-links { margin-bottom: 20px; }
+        .nav-links a {
+            background: #9b59b6; color: white; padding: 10px 15px;
+            border-radius: 5px; text-decoration: none; margin-right: 10px;
+        }
+        ul { list-style: none; padding: 0; }
+        li { background: white; margin: 5px 0; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>💼 Услуги</h1>
+    <div class="nav-links">
+        <a href="{% url 'vetclinic:homepage' %}">🏠 На главную</a>
+    </div>
+    <ul>
+        {% for service in services %}
+        <li>{{ service.name }} - {{ service.price }} руб.</li>
+        {% empty %}
+        <li>Нет услуг</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

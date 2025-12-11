@@ -1,0 +1,314 @@
+<!-- templates/auth_user.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .auth-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .auth-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .auth-content {
+            padding: 30px;
+        }
+        
+        .user-status {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status-online {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-offline {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .username {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .logout-btn {
+            background: #ff5252;
+            color: white;
+        }
+        
+        .admin-btn {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .quick-links {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .links-title {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .link-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .icon {
+            font-size: 18px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 10px;
+            }
+            
+            .auth-content {
+                padding: 20px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>
+                <span>🔐</span>
+                Аутентификация
+            </h1>
+            <p>Ветеринарная клиника "Сургут"</p>
+        </div>
+        
+        <div class="auth-content">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+            
+            <div class="user-status">
+                {% if user.is_authenticated %}
+                    <div class="status-indicator status-online">
+                        <span>●</span> В сети
+                    </div>
+                    <div class="username">{{ user.username }}</div>
+                    <p style="color: #666; margin-top: 5px;">Добро пожаловать!</p>
+                {% else %}
+                    <div class="status-indicator status-offline">
+                        <span>●</span> Не авторизован
+                    </div>
+                    <p style="color: #666;">Для доступа к системе необходимо войти</p>
+                {% endif %}
+            </div>
+            
+            <div class="auth-buttons">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'vetclinic:homepage' %}" class="auth-btn">
+                        <span class="icon">🏠</span>
+                        Главная страница
+                    </a>
+                    
+                    {% if user.is_staff %}
+                    <a href="/admin/" class="auth-btn admin-btn">
+                        <span class="icon">⚙️</span>
+                        Админ-панель
+                    </a>
+                    {% endif %}
+                    
+                    <form action="{% url 'logout' %}" method="post" style="width: 100%;">
+                        {% csrf_token %}
+                        <button type="submit" class="auth-btn logout-btn" style="width: 100%;">
+                            <span class="icon">🚪</span>
+                            Выйти из системы
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="auth-btn login-btn">
+                        <span class="icon">🔑</span>
+                        Войти в систему
+                    </a>
+                    
+                    <a href="{% url 'vetclinic:homepage' %}" class="auth-btn">
+                        <span class="icon">🏠</span>
+                        На главную без входа
+                    </a>
+                {% endif %}
+            </div>
+            
+            {% if user.is_authenticated %}
+            <div class="quick-links">
+                <div class="links-title">Быстрые ссылки</div>
+                <div class="links-grid">
+                    <a href="{% url 'vetclinic:owner_list' %}" class="link-item">
+                        <span class="icon">👥</span>
+                        Владельцы
+                    </a>
+                    <a href="{% url 'vetclinic:pet_list' %}" class="link-item">
+                        <span class="icon">🐶</span>
+                        Питомцы
+                    </a>
+                    <a href="{% url 'vetclinic:appointment_list' %}" class="link-item">
+                        <span class="icon">📅</span>
+                        Приёмы
+                    </a>
+                    <a href="{% url 'vetclinic:service_list' %}" class="link-item">
+                        <span class="icon">💼</span>
+                        Услуги
+                    </a>
+                    {% if user.is_staff %}
+                    <a href="/admin/auth/user/" class="link-item">
+                        <span class="icon">👤</span>
+                        Пользователи
+                    </a>
+                    <a href="/admin/auth/group/" class="link-item">
+                        <span class="icon">👥</span>
+                        Группы
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <p>Ветеринарная клиника © 2025</p>
+            <p>Для связи: admin@vetclinic.ru</p>
+        </div>
+    </div>
+</body>
+</html>

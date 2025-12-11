@@ -1,19 +1,355 @@
 <!-- templates/homesite.html -->
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Ветеринарная клиника</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника "Сургут"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Шапка */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header h1::before {
+            content: "🐾";
+            font-size: 2rem;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        /* Статистика */
+        .stats-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stats-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        /* Быстрые действия */
+        .actions-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .actions-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .action-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .action-card.secondary {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+        }
+        
+        .action-card.secondary:hover {
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.4);
+        }
+        
+        .action-card.tertiary {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+        
+        .action-card.tertiary:hover {
+            box-shadow: 0 15px 35px rgba(255, 152, 0, 0.4);
+        }
+        
+        .action-icon {
+            font-size: 2.5rem;
+        }
+        
+        .action-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .action-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Панель управления */
+        .admin-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .admin-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .admin-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Информация */
+        .info-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .admin-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header, .stats-section, .actions-section, .admin-section {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
 </head>
 <body>
-    <h1>Ветеринарная клиника "Сургут"</h1>
-    
-    <h2>Статистика:</h2>
-    <ul>
-        <li>Всего питомцев: {{ total_pets }}</li>
-        <li>Всего владельцев: {{ total_owners }}</li>
-        <li>Приёмов сегодня: {{ today_appointments }}</li>
-    </ul>
-    
-    <p><a href="/admin/">Админ-панель</a></p>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>Ветеринарная клиника "Сургут"</h1>
+            <p>Профессиональная забота о ваших питомцах с 2010 года</p>
+        </header>
+
+        <!-- Статистика -->
+        <section class="stats-section">
+            <h2>📊 Статистика клиники</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_pets }}</div>
+                    <div class="stat-label">Зарегистрированных питомцев</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_owners }}</div>
+                    <div class="stat-label">Довольных владельцев</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ today_appointments }}</div>
+                    <div class="stat-label">Записей на сегодня</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Быстрые действия -->
+        <section class="actions-section">
+            <h2>⚡ Быстрые действия</h2>
+            <div class="actions-grid">
+                <a href="{% url 'vetclinic:owner_list' %}" class="action-card">
+                    <div class="action-icon">👥</div>
+                    <div class="action-title">Владельцы</div>
+                    <div class="action-description">Управление владельцами питомцев</div>
+                </a>
+                
+                <a href="{% url 'vetclinic:pet_list' %}" class="action-card secondary">
+                    <div class="action-icon">🐶</div>
+                    <div class="action-title">Питомцы</div>
+                    <div class="action-description">Список всех питомцев</div>
+                </a>
+                
+                <a href="{% url 'vetclinic:appointment_list' %}" class="action-card">
+                    <div class="action-icon">📅</div>
+                    <div class="action-title">Записи</div>
+                    <div class="action-description">Управление записями на приём</div>
+                </a>
+                
+                <a href="{% url 'vetclinic:today_appointments' %}" class="action-card tertiary">
+                    <div class="action-icon">👁️</div>
+                    <div class="action-title">Сегодня</div>
+                    <div class="action-description">Приёмы на сегодня</div>
+                </a>
+                
+                <a href="{% url 'vetclinic:service_list' %}" class="action-card secondary">
+                    <div class="action-icon">💼</div>
+                    <div class="action-title">Услуги</div>
+                    <div class="action-description">Список услуг и цены</div>
+                </a>
+                
+                <a href="{% url 'vetclinic:employee_list' %}" class="action-card">
+                    <div class="action-icon">👨‍⚕️</div>
+                    <div class="action-title">Сотрудники</div>
+                    <div class="action-description">Наши специалисты</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Панель управления -->
+        <section class="admin-section">
+            <h2>⚙️ Администрирование</h2>
+            <div class="admin-links">
+                <a href="/admin/" class="admin-btn">Админ-панель Django</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'vetclinic:owner_create' %}" class="admin-btn" style="background: #3498db;">Добавить владельца</a>
+                    <a href="{% url 'vetclinic:pet_create' %}" class="admin-btn" style="background: #2ecc71;">Добавить питомца</a>
+                {% else %}
+                    <a href="/accounts/login/" class="admin-btn" style="background: #9b59b6;">Войти в систему</a>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Информация -->
+        <div class="info-section">
+            <p>📍 Адрес: г. Сургут, мкр. 32, ул. Ветеринарная, 15</p>
+            <p>📞 Телефон: 8 (800) 123-45-67 | ✉️ Email: info@vet-surgut.ru</p>
+            <p>⏰ Режим работы: Пн-Пт 9:00-21:00, Сб-Вс 10:00-18:00</p>
+            <p>© 2025 Ветеринарная клиника "Сургут". Все права защищены.</p>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if owner %}Редактировать владельца{% else %}Добавить владельца{% endif %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .form-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover {
+            color: #764ba2;
+        }
+        
+        .messages {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-label.required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #e74c3c;
+            background: #fff5f5;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .form-help {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .form-help ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+        
+        .form-help li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .icon {
+            font-size: 14px;
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 576px) {
+            .form-container {
+                margin: 10px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>
+                <span>{% if owner %}✏️{% else %}➕{% endif %}</span>
+                {% if owner %}
+                    Редактировать владельца
+                {% else %}
+                    Добавить нового владельца
+                {% endif %}
+            </h1>
+            <p>Ветеринарная клиника "Сургут"</p>
+        </div>
+        
+        <div class="form-content">
+            <a href="{% url 'vetclinic:owner_list' %}" class="back-link">
+                <span class="icon">←</span>
+                Назад к списку владельцев
+            </a>
+            
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="first_name" class="form-label required">
+                        👤 Имя владельца
+                    </label>
+                    <input type="text" 
+                           id="first_name" 
+                           name="first_name" 
+                           class="form-input" 
+                           placeholder="Введите имя владельца"
+                           value="{{ owner.first_name|default:'' }}"
+                           required>
+                    <div class="error-message">
+                        <!-- Сообщение об ошибке будет здесь -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone_number" class="form-label required">
+                        📞 Номер телефона
+                    </label>
+                    <input type="tel" 
+                           id="phone_number" 
+                           name="phone_number" 
+                           class="form-input" 
+                           placeholder="+7 (XXX) XXX-XX-XX"
+                           value="{{ owner.phone_number|default:'' }}"
+                           required>
+                    <div class="error-message">
+                        <!-- Сообщение об ошибке будет здесь -->
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        {% if owner %}
+                            <span class="icon">💾</span> Сохранить изменения
+                        {% else %}
+                            <span class="icon">➕</span> Добавить владельца
+                        {% endif %}
+                    </button>
+                    
+                    <a href="{% url 'vetclinic:owner_list' %}" class="btn btn-secondary">
+                        <span class="icon">❌</span> Отмена
+                    </a>
+                    
+                    {% if owner %}
+                    <a href="{% url 'vetclinic:owner_delete' owner.id %}" class="btn btn-danger">
+                        <span class="icon">🗑️</span> Удалить
+                    </a>
+                    {% endif %}
+                </div>
+            </form>
+            
+            <div class="form-help">
+                <p><strong>💡 Подсказки:</strong></p>
+                <ul>
+                    <li><span class="icon">✅</span> Имя должно содержать только буквы</li>
+                    <li><span class="icon">✅</span> Телефон должен быть в международном формате</li>
+                    <li><span class="icon">✅</span> Все поля обязательны для заполнения</li>
+                    {% if owner %}
+                    <li><span class="icon">⚠️</span> При редактировании данные будут обновлены</li>
+                    {% else %}
+                    <li><span class="icon">⚠️</span> После создания можно будет добавить питомцев</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Валидация формы
+        document.querySelector('form').addEventListener('submit', function(event) {
+            let isValid = true;
+            
+            // Валидация имени
+            const nameInput = document.getElementById('first_name');
+            const nameError = nameInput.nextElementSibling;
+            if (!nameInput.value.trim()) {
+                nameError.innerHTML = '⚠️ Пожалуйста, введите имя владельца';
+                nameInput.classList.add('error');
+                isValid = false;
+            } else if (!/^[а-яА-ЯёЁa-zA-Z\s]+$/.test(nameInput.value)) {
+                nameError.innerHTML = '⚠️ Имя должно содержать только буквы';
+                nameInput.classList.add('error');
+                isValid = false;
+            } else {
+                nameError.innerHTML = '';
+                nameInput.classList.remove('error');
+            }
+            
+            // Валидация телефона
+            const phoneInput = document.getElementById('phone_number');
+            const phoneError = phoneInput.nextElementSibling;
+            const phoneRegex = /^[\+]?[0-9\s\-\(\)]+$/;
+            
+            if (!phoneInput.value.trim()) {
+                phoneError.innerHTML = '⚠️ Пожалуйста, введите номер телефона';
+                phoneInput.classList.add('error');
+                isValid = false;
+            } else if (!phoneRegex.test(phoneInput.value.replace(/\s/g, ''))) {
+                phoneError.innerHTML = '⚠️ Введите корректный номер телефона';
+                phoneInput.classList.add('error');
+                isValid = false;
+            } else if (phoneInput.value.replace(/\D/g, '').length < 10) {
+                phoneError.innerHTML = '⚠️ Номер слишком короткий';
+                phoneInput.classList.add('error');
+                isValid = false;
+            } else {
+                phoneError.innerHTML = '';
+                phoneInput.classList.remove('error');
+            }
+            
+            if (!isValid) {
+                event.preventDefault();
+            }
+        });
+        
+        // Маска для телефона
+        document.getElementById('phone_number').addEventListener('input', function(e) {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+            
+            if (x[1] === '7' || x[1] === '8') {
+                x[1] = '+7';
+            } else if (!x[1]) {
+                x[1] = '+7';
+            }
+            
+            e.target.value = !x[3] ? x[1] + (x[2] ? ' (' + x[2] : '') : 
+                            x[1] + ' (' + x[2] + ') ' + x[3] + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+        });
+        
+        // Автоматическое удаление сообщений через 5 секунд
+        setTimeout(function() {
+            const messages = document.querySelectorAll('.alert');
+            messages.forEach(function(message) {
+                message.style.opacity = '0';
+                message.style.transition = 'opacity 0.5s';
+                setTimeout(function() {
+                    message.remove();
+                }, 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
